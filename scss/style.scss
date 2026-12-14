@@ -342,6 +342,30 @@ img{
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: $red #e6e6e6;
+
+    &::-webkit-scrollbar{
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-button{
+        display: none;
+    }
+
+    &::-webkit-scrollbar-track{
+        background: #e6e6e6;
+        border-radius: 3px;
+    }
+
+    &::-webkit-scrollbar-thumb{
+        background: $red;
+        border-radius: 3px;
+
+        &:hover{
+            background: $red-dark;
+        }
+    }
 }
 
 .blocks{
