@@ -4,6 +4,8 @@
 
 **Демо:** https://lirkosch.github.io/videoservice/
 
+**Репозиторий:** https://github.com/LirkOsch/videoservice
+
 Макет: https://www.figma.com/file/b5ohHLqIOL1oOM9bS1eqFQ/test-task-frontend-(junior)
 
 ## Возможности
