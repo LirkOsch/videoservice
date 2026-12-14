@@ -1,0 +1,13 @@
+﻿Nu HTML Checker (vnu.jar 20.6.30), local run 2026-12-14 17:14
+
+===== index.html =====
+Document checking completed. No errors found.
+
+===== tv.html =====
+Document checking completed. No errors found.
+
+===== login.html =====
+Document checking completed. No errors found.
+
+===== profile.html =====
+Document checking completed. No errors found.

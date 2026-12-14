@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт по валидации W3C и адаптиву — ВидеоСервис</title>
+    <style>
+        :root {
+            --red: #e5261e;
+            --text: #333;
+            --gray: #828282;
+            --line: #e0e0e0;
+            --bg: #f7f7f7;
+        }
+
+        * , *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 40px 20px 60px;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.6 "Segoe UI", Arial, sans-serif;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px 48px 48px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+            line-height: 1.25;
+        }
+
+        h2 {
+            margin: 40px 0 16px;
+            font-size: 22px;
+            border-bottom: 2px solid var(--red);
+            padding-bottom: 8px;
+        }
+
+        h3 { margin: 24px 0 8px; font-size: 17px; }
+
+        p { margin: 0 0 12px; }
+
+        .meta { color: var(--gray); font-size: 14px; }
+
+        a { color: #1f4788; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 8px;
+            font-size: 15px;
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th { background: #fafafa; font-weight: 600; }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 14px;
+            background: #f3f3f3;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 16px 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .ok { color: #1a7f37; font-weight: 600; }
+
+        .shots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .shots--mobile {
+            grid-template-columns: repeat(2, minmax(0, 260px));
+        }
+
+        @media (max-width: 900px) {
+            .shots,
+            .shots--mobile { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 560px) {
+            .shots,
+            .shots--mobile { grid-template-columns: 1fr; }
+        }
+
+        figure { margin: 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        figcaption {
+            margin-top: 6px;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 16px 8px 32px; }
+            main { padding: 20px 16px 28px; }
+            h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            main { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+            h2 { page-break-after: avoid; }
+            figure { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Отчёт по валидации W3C и адаптивной вёрстке</h1>
+    <p class="meta">
+        Проект: «ВидеоСервис» (ЦВТ) — фильмы, телеканалы, вход, профиль.<br>
+        Автор: Ощепков Владислав Николаевич, группа Д25-191-2, 1 подгруппа.<br>
+        Дата проверки: 14.12.2026.
+    </p>
+
+    <h2>1. Результат валидации HTML</h2>
+    <p>
+        Все страницы проверены валидатором W3C Nu HTML Checker — по сети
+        (<a href="https://validator.w3.org/nu/">validator.w3.org/nu</a>) и локально тем же движком
+        <code>vnu.jar 20.6.30</code>. Ошибок и предупреждений нет.
+    </p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Страница</th>
+            <th>Адрес</th>
+            <th>Проверка онлайн</th>
+            <th>Результат</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Фильмы</td>
+            <td><a href="https://lirkosch.github.io/videoservice/index.html">index.html</a></td>
+            <td><a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Flirkosch.github.io%2Fvideoservice%2Findex.html">открыть</a></td>
+            <td class="ok">0 ошибок</td>
+        </tr>
+        <tr>
+            <td>Телеканалы</td>
+            <td><a href="https://lirkosch.github.io/videoservice/tv.html">tv.html</a></td>
+            <td><a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Flirkosch.github.io%2Fvideoservice%2Ftv.html">открыть</a></td>
+            <td class="ok">0 ошибок</td>
+        </tr>
+        <tr>
+            <td>Вход</td>
+            <td><a href="https://lirkosch.github.io/videoservice/login.html">login.html</a></td>
+            <td><a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Flirkosch.github.io%2Fvideoservice%2Flogin.html">открыть</a></td>
+            <td class="ok">0 ошибок</td>
+        </tr>
+        <tr>
+            <td>Профиль</td>
+            <td><a href="https://lirkosch.github.io/videoservice/profile.html">profile.html</a></td>
+            <td><a href="https://validator.w3.org/nu/?doc=https%3A%2F%2Flirkosch.github.io%2Fvideoservice%2Fprofile.html">открыть</a></td>
+            <td class="ok">0 ошибок</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Локальный запуск Nu HTML Checker</h3>
+    <p>Команда:</p>
+    <pre>java -jar vnu.jar --format text --skip-non-html index.html tv.html login.html profile.html</pre>
+    <p>Вывод:</p>
+    <pre>===== index.html =====
+Document checking completed. No errors found.
+
+===== tv.html =====
+Document checking completed. No errors found.
+
+===== login.html =====
+Document checking completed. No errors found.
+
+===== profile.html =====
+Document checking completed. No errors found.</pre>
+    <p class="meta">Полный лог сохранён в <a href="w3c/local-vnu.txt">docs/w3c/local-vnu.txt</a>.</p>
+
+    <h2>2. Адаптивная вёрстка</h2>
+    <p>
+        Проверены ширины 1440, 1024, 768, 430 и 360 px. На всех ширинах нет горизонтальной прокрутки,
+        сетка перестраивается с 4 колонок на 2 и на 1, шапка и подвал переходят в мобильный вид.
+    </p>
+
+    <h3>Фильмы</h3>
+    <div class="shots">
+        <figure>
+            <img src="img/adaptive-index-1440.png" alt="Страница «Фильмы» на ширине 1440 px">
+            <figcaption>1440 px — 4 колонки</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-index-1024.png" alt="Страница «Фильмы» на ширине 1024 px">
+            <figcaption>1024 px</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-index-768.png" alt="Страница «Фильмы» на ширине 768 px">
+            <figcaption>768 px — 2 колонки</figcaption>
+        </figure>
+    </div>
+    <div class="shots shots--mobile">
+        <figure>
+            <img src="img/adaptive-index-430.png" alt="Страница «Фильмы» на ширине 430 px">
+            <figcaption>430 px</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-index-360.png" alt="Страница «Фильмы» на ширине 360 px">
+            <figcaption>360 px — 1 колонка</figcaption>
+        </figure>
+    </div>
+
+    <h3>Телеканалы</h3>
+    <div class="shots">
+        <figure>
+            <img src="img/adaptive-tv-1440.png" alt="Страница «Телеканалы» на ширине 1440 px">
+            <figcaption>1440 px</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-tv-1024.png" alt="Страница «Телеканалы» на ширине 1024 px">
+            <figcaption>1024 px</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-tv-768.png" alt="Страница «Телеканалы» на ширине 768 px">
+            <figcaption>768 px</figcaption>
+        </figure>
+    </div>
+    <div class="shots shots--mobile">
+        <figure>
+            <img src="img/adaptive-tv-430.png" alt="Страница «Телеканалы» на ширине 430 px">
+            <figcaption>430 px — карточки в столбец</figcaption>
+        </figure>
+        <figure>
+            <img src="img/adaptive-tv-360.png" alt="Страница «Телеканалы» на ширине 360 px">
+            <figcaption>360 px</figcaption>
+        </figure>
+    </div>
+
+    <h2>3. Хостинг</h2>
+    <p>
+        Сайт опубликован на GitHub Pages:
+        <a href="https://lirkosch.github.io/videoservice/">https://lirkosch.github.io/videoservice/</a>.
+        Исходный код: <a href="https://github.com/LirkOsch/videoservice">github.com/LirkOsch/videoservice</a>.
+    </p>
+    <p>
+        Стили собраны через SCSS (Dart Sass), адаптив реализован медиазапросами на 900, 620 и 430 px,
+        полоса прокрутки в списке телеканалов оформлена отдельно для WebKit и Firefox.
+    </p>
+
+    <footer>
+        Отчёт подготовлен по результатам проверки опубликованной версии сайта 14.12.2026.
+    </footer>
+</main>
+</body>
+</html>

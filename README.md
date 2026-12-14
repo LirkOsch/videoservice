@@ -71,6 +71,10 @@ python -m http.server 8000
 
 ## Проверка
 
-- HTML проходит `html-validate` без ошибок.
+- HTML проходит `html-validate` и W3C Nu HTML Checker без ошибок.
 - Нет горизонтальной прокрутки на ширинах от 360 до 1440 px.
 - Проверено в Chrome, Edge, Firefox и Yandex Browser.
+
+## Отчёты
+
+- [Отчёт по валидации W3C и адаптиву](docs/w3c-report.html) — результаты проверки всех страниц и скриншоты на ширинах 1440–360 px.
