@@ -7,9 +7,37 @@ $bg: #f2f2f2;
 $font-regular: Rubik-Regular;
 $font-medium: Rubik-Medium;
 
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
 *{
     margin: 0;
     padding: 0;
+}
+
+body{
+    font-family: $font-regular;
+    color: $text;
+}
+
+img{
+    display: block;
+    max-width: 100%;
+}
+
+.visually-hidden{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 @font-face {
@@ -24,14 +52,12 @@ $font-medium: Rubik-Medium;
 
 .container{
     width: 1180px;
-    // height: 100vh;
-    // background-color: lightgreen;
+    max-width: calc(100% - 40px);
     margin: 0 auto;
 }
 
 .header{
     height: 40px;
-    // background-color: green;
     margin-top: 32px;
     display: flex;
     justify-content: space-between;
@@ -40,13 +66,19 @@ $font-medium: Rubik-Medium;
     &__logo{
         display: flex;
         align-items: center;
+        color: $text;
+        text-decoration: none;
     }
 
     &__logo-txt{
         font-family: $font-medium;
         font-size: 20px;
-        color: $text;
-        margin-left: 11.80px;
+        margin-left: 11.8px;
+    }
+
+    &__search{
+        display: flex;
+        align-items: center;
     }
 
     &__search-txt{
@@ -54,6 +86,8 @@ $font-medium: Rubik-Medium;
         height: 25px;
         border: none;
         border-bottom: 1px $text solid;
+        font-family: $font-regular;
+        background: none;
 
         &::placeholder{
             font-size: 16px;
@@ -63,6 +97,7 @@ $font-medium: Rubik-Medium;
 
         &:focus{
             outline: none;
+            border-bottom-color: $red;
         }
     }
 
@@ -73,16 +108,40 @@ $font-medium: Rubik-Medium;
         font-family: $font-medium;
         font-size: 16px;
         margin-left: 32px;
+        cursor: pointer;
+    }
+
+    &__user{
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &__user-name{
+        border: none;
+        background: none;
+        font-family: $font-medium;
+        font-size: 16px;
+        color: $text;
+        cursor: pointer;
+
+        &:hover{
+            color: $red;
+        }
     }
 
     &__auth-btn{
-        background-color: $red;
-        border: none;
-        color: #ffffff;
-        font-size: 16px;
-        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         width: 113px;
         height: 38px;
+        border-radius: 4px;
+        background-color: $red;
+        color: #ffffff;
+        font-family: $font-medium;
+        font-size: 16px;
+        text-decoration: none;
         cursor: pointer;
 
         &:hover{
@@ -104,7 +163,8 @@ $font-medium: Rubik-Medium;
         font-size: 28px;
         text-decoration: none;
 
-        &:hover{
+        &:hover,
+        &--active{
             border-bottom: 2px $red solid;
             padding-bottom: 9px;
             color: $red;
@@ -113,31 +173,20 @@ $font-medium: Rubik-Medium;
 }
 
 .new__caption{
+    margin: 32px 0 16px;
     color: $text;
     font-family: $font-medium;
     font-size: 24px;
-    margin-bottom: 16px;
-    margin-top: 32px;
+    font-weight: 500;
 }
 
 .movies{
-    display: flex;
-    justify-content: space-between;
-}
-
-.movies__item-img{
-    border-radius: 8px;
-    margin-bottom: 16px;
-}
-
-.movies__item-p{
-    font-family: $font-regular;
-    color: $text;
-    font-size: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
 
 .movie__item{
-    width: 280px;
     position: relative;
 
     &:hover .movie__item-desc{
@@ -146,37 +195,53 @@ $font-medium: Rubik-Medium;
     }
 }
 
-.movie__item-desc{
-    width: 280px;
-    height: 370px;
-    background-color: rgba(51, 51, 51, 0.8);
+.movies__item-img{
+    width: 100%;
+    aspect-ratio: 280 / 370;
+    object-fit: cover;
     border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.movies__item-p{
+    font-family: $font-regular;
+    font-weight: 400;
+    color: $text;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.movie__item-desc{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 280 / 370;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: rgba(51, 51, 51, 0.8);
+    color: #f2f2f2;
     font-family: $font-regular;
     font-size: 16px;
-    padding: 16px;
-    color: #f2f2f2;
-    box-sizing: border-box;
     line-height: 140%;
-    position: absolute;
-    top: 0px;
-    left: 0px;
     opacity: 0;
+    transition: opacity 0.2s;
 }
 
 .ganres-gallery{
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    list-style: none;
 
     &__item{
-        width: 280px;
-        height: 208px;
-        box-shadow: inset 0px 0px 16px rgba(0, 0, 0, 0.15);
-        border-radius: 6px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
         position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        aspect-ratio: 280 / 208;
+        border-radius: 6px;
+        box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.15);
         opacity: 0.8;
 
         &:hover{
@@ -187,14 +252,15 @@ $font-medium: Rubik-Medium;
 
     &__item-emj{
         font-size: 48px;
+        line-height: 1;
     }
 
     &__item-p{
-        font-family: $font-regular;
-        color: white;
-        font-size: 20px;
         position: absolute;
-        top: 160px;
+        bottom: 20px;
+        color: #ffffff;
+        font-family: $font-regular;
+        font-size: 20px;
     }
 }
 
@@ -233,13 +299,22 @@ $font-medium: Rubik-Medium;
     margin-right: 39.98px;
 }
 
+.footer__info{
+    font-style: normal;
+}
+
 .footer__info-p{
     font-family: $font-regular;
     font-size: 16px;
     color: $text;
 
     &:nth-child(2){
-        margin: 6px 0 10px 0;
+        margin: 6px 0 10px;
+    }
+
+    a{
+        color: inherit;
+        text-decoration: none;
     }
 }
 
@@ -250,28 +325,55 @@ $font-medium: Rubik-Medium;
     text-decoration: none;
 }
 
+.scroll{
+    height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+.blocks{
+    list-style: none;
+}
+
 .block1{
     width: 100%;
-    height: 162px;
-    background-color: #F2F2F2;
+    min-height: 162px;
+    margin-bottom: 16px;
+    background-color: $bg;
     border-radius: 8px;
     display: flex;
-    box-sizing: border-box;
-    margin-bottom: 16px;
+    overflow: hidden;
+
+    &:last-child{
+        margin-bottom: 0;
+    }
 }
 
 .pic{
     width: 400px;
-    height: 162px;
+    flex: 0 0 400px;
     display: flex;
     align-items: center;
     justify-content: center;
+
+    img{
+        max-height: 100%;
+    }
+}
+
+.ch1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 16px 12px 0;
 }
 
 .chname{
     font-size: 20px;
     font-family: $font-medium;
-    margin-top: 21px;
+    font-weight: 500;
+    margin-top: 9px;
 }
 
 .chinf-r{
@@ -280,6 +382,10 @@ $font-medium: Rubik-Medium;
     gap: 16px;
     margin-top: 17px;
     font-family: $font-regular;
+
+    time{
+        flex: 0 0 40px;
+    }
 }
 
 .chinf{
@@ -287,53 +393,56 @@ $font-medium: Rubik-Medium;
     gap: 16px;
     margin-top: 12px;
     font-family: $font-regular;
-}
 
-.ch1{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-bottom: 19px;
-}
-
-.scroll{
-    height: 600px;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    padding-right: 8px;
-    box-sizing: border-box;
+    time{
+        flex: 0 0 40px;
+    }
 }
 
 .over{
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
+    background-color: $bg;
+}
+
+.login{
+    width: 380px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
 .text{
     font-family: $font-medium;
     color: $text;
     font-size: 28px;
+    font-weight: 500;
     text-align: center;
     margin-bottom: 24px;
-    margin-top: 36px;
 }
 
 .checkbox{
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: $font-regular;
     color: $text;
     font-size: 16px;
-    margin-bottom: 111px;
+    margin-bottom: 24px;
 }
 
 .textarea{
-    width: 320px;
+    width: 100%;
     height: 25px;
+    margin-bottom: 24px;
     border: none;
     border-bottom: 1px $text solid;
-    display: grid;
-    margin-bottom: 24px;
+    font-family: $font-regular;
 
     &::placeholder{
         font-size: 16px;
@@ -343,92 +452,24 @@ $font-medium: Rubik-Medium;
 
     &:focus{
         outline: none;
+        border-bottom-color: $red;
     }
 }
 
 .header__auth-btn2{
-    background-color: $red;
-    border: none;
-    color: #ffffff;
-    font-size: 16px;
-    border-radius: 4px;
+    display: block;
     width: 113px;
     height: 38px;
-    display: block;
-    margin: 40px auto 0;
+    margin: 24px auto 0;
+    border: none;
+    border-radius: 4px;
+    background-color: $red;
+    color: #ffffff;
+    font-family: $font-medium;
+    font-size: 16px;
     cursor: pointer;
 
     &:hover{
         background: $red-dark;
-    }
-}
-
-@media (max-width: 390px) {
-    body {
-        overflow-x: hidden;
-    }
-
-    .container {
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .header {
-        flex-direction: column;
-        height: auto;
-        gap: 32px;
-
-        form {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-    }
-
-    .header__search-txt, .header__auth-btn {
-        max-width: 160px;
-    }
-
-    .movies {
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-    }
-
-    .ganres-gallery {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
-
-    .ganres-gallery__item {
-        width: 100%;
-    }
-
-    .footer-container {
-        text-align: center;
-    }
-
-    .block1 {
-        flex-direction: column;
-        height: 350px;
-        margin-left: 4px;
-    }
-
-    .pic {
-        width: 100%;
-    }
-
-    .ch1 {
-        text-align: center;
-    }
-
-    .chinf-r, .chinf {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .scroll{
-        overflow-y: hidden;
-        height: auto;
     }
 }

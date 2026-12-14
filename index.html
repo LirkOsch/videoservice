@@ -3,88 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ВидеоСервис — новинки кино, жанры и телеканалы.">
     <link rel="stylesheet" href="css/style.css">
-    <title>Фильмы</title>
+    <title>Фильмы — ВидеоСервис</title>
 </head>
 <body>
 <div class="container">
     <header class="header">
-        <div class="header__logo">
-        <img src="img/sign.png" alt="logo">
-        <p class="header__logo-txt">ВидеоСервис</p>
+        <a class="header__logo" href="index.html">
+            <img src="img/sign.png" alt="">
+            <span class="header__logo-txt">ВидеоСервис</span>
+        </a>
+
+        <form class="header__search" action="#" role="search">
+            <label class="visually-hidden" for="search">Поиск</label>
+            <input class="header__search-txt" id="search" name="search" type="search" placeholder="Поиск...">
+            <button class="header__search-btn" type="submit">Найти</button>
+        </form>
+
+        <div class="header__user">
+            <button class="header__user-name" type="button" title="Изменить имя">Анна</button>
+            <a class="header__auth-btn" href="login.html">Войти</a>
         </div>
-        <form action="#">
-            <input class="header__search-txt" type="text" placeholder="Поиск...">
-            <input class="header__search-btn" type="button" value="Найти">
-        </form>
-        <form action="#">
-          <input class="header__auth-btn" onclick="window.location.href = 'login.html';" type="button" value="Войти">
-        </form>
     </header>
+
     <main>
-        <nav class="nav">
-            <a href="index.html" class="nav__a">Фильмы</a>
-            <a href="tv.html" class="nav__a">Телеканалы</a> 
+        <h1 class="visually-hidden">Фильмы</h1>
+
+        <nav class="nav" aria-label="Разделы">
+            <a class="nav__a nav__a--active" href="index.html" aria-current="page">Фильмы</a>
+            <a class="nav__a" href="tv.html">Телеканалы</a>
         </nav>
-      <div class="new">
-            <p class="new__caption">🔥 Новинки</p>
+
+        <section class="new" aria-labelledby="new-title">
+            <h2 class="new__caption" id="new-title">🔥 Новинки</h2>
+
             <div class="movies">
-                <div class="movie__item">
-                    <img src="img/picture.png" alt="Кошка">
-                    <p class="movies__item-p">Мульт в кино. Выпуск 103. Некогда грустить</p>
+                <article class="movie__item">
+                    <img class="movies__item-img" src="img/picture.png" alt="Котёнок из мультфильма «Мульт в кино»">
+                    <h3 class="movies__item-p">Мульт в кино. Выпуск 103. Некогда грустить</h3>
                     <p class="movie__item-desc">Фильм повествует о череде событий, произошедших в Голливуде в 1969 году, на закате его «золотого века». Известный актер Рик Далтон и его дублер Клифф Бут пытаются найти свое место в стремительно меняющемся мире киноиндустрии.</p>
-                </div>
-                <div class="movie__item">
-                    <img src="img/batman.png" alt="Бэтмэн">
-                    <p class="movies__item-p">Новый Бэтмэн</p>
+                </article>
+
+                <article class="movie__item">
+                    <img class="movies__item-img" src="img/batman.png" alt="Бэтмен в костюме">
+                    <h3 class="movies__item-p">Новый Бэтмэн</h3>
                     <p class="movie__item-desc">Фильм повествует о череде событий, произошедших в Голливуде в 1969 году, на закате его «золотого века». Известный актер Рик Далтон и его дублер Клифф Бут пытаются найти свое место в стремительно меняющемся мире киноиндустрии.</p>
-                </div>
-                <div class="movie__item">
-                    <img src="img/holywood.png" alt="Голливуд">
-                    <p class="movies__item-p">Однажды... В Голливуде</p>
+                </article>
+
+                <article class="movie__item">
+                    <img class="movies__item-img" src="img/holywood.png" alt="Холмы Голливуда">
+                    <h3 class="movies__item-p">Однажды... В Голливуде</h3>
                     <p class="movie__item-desc">Фильм повествует о череде событий, произошедших в Голливуде в 1969 году, на закате его «золотого века». Известный актер Рик Далтон и его дублер Клифф Бут пытаются найти свое место в стремительно меняющемся мире киноиндустрии.</p>
-                </div>
-                <div class="movie__item">
-                    <img src="img/sluts.png" alt="Женщина">
-                    <p class="movies__item-p">Стриптизёршы</p>
+                </article>
+
+                <article class="movie__item">
+                    <img class="movies__item-img" src="img/sluts.png" alt="Девушка в солнцезащитных очках">
+                    <h3 class="movies__item-p">Стриптизёршы</h3>
                     <p class="movie__item-desc">Фильм повествует о череде событий, произошедших в Голливуде в 1969 году, на закате его «золотого века». Известный актер Рик Далтон и его дублер Клифф Бут пытаются найти свое место в стремительно меняющемся мире киноиндустрии.</p>
-                </div>
+                </article>
             </div>
-      </div>
-      <div class="ganres">
-        <p class="new__caption">Жанры</p>
-        <div class="ganres-gallery">
-          <div class="ganres-gallery__item comedy">
-            <p class="ganres-gallery__item-emj">&#128513</p>
-            <p class="ganres-gallery__item-p">Комедии</p>
-          </div>
-          <div class="ganres-gallery__item drama">
-            <p class="ganres-gallery__item-emj">😭</p>
-            <p class="ganres-gallery__item-p">Драмы</p>
-          </div>
-          <div class="ganres-gallery__item fantasy">
-            <p class="ganres-gallery__item-emj">👽</p>
-            <p class="ganres-gallery__item-p">Фантастика</p>
-          </div>
-          <div class="ganres-gallery__item horror">
-            <p class="ganres-gallery__item-emj">👻</p>
-            <p class="ganres-gallery__item-p">Ужасы</p>
-          </div>
-        </div>
-      </div>
+        </section>
+
+        <section class="ganres" aria-labelledby="genres-title">
+            <h2 class="new__caption" id="genres-title">Жанры</h2>
+
+            <ul class="ganres-gallery">
+                <li class="ganres-gallery__item comedy">
+                    <span class="ganres-gallery__item-emj" aria-hidden="true">😃</span>
+                    <p class="ganres-gallery__item-p">Комедии</p>
+                </li>
+                <li class="ganres-gallery__item drama">
+                    <span class="ganres-gallery__item-emj" aria-hidden="true">😭</span>
+                    <p class="ganres-gallery__item-p">Драмы</p>
+                </li>
+                <li class="ganres-gallery__item fantasy">
+                    <span class="ganres-gallery__item-emj" aria-hidden="true">👽</span>
+                    <p class="ganres-gallery__item-p">Фантастика</p>
+                </li>
+                <li class="ganres-gallery__item horror">
+                    <span class="ganres-gallery__item-emj" aria-hidden="true">👻</span>
+                    <p class="ganres-gallery__item-p">Ужасы</p>
+                </li>
+            </ul>
+        </section>
     </main>
 </div>
+
 <footer class="footer">
-  <div class="footer-container container">
-    <div class="footer__logo">
-      <img src="img/Vector.png" alt="logo">
+    <div class="footer-container container">
+        <div class="footer__logo">
+            <img src="img/Vector.png" alt="Логотип HTC">
+        </div>
+        <address class="footer__info">
+            <p class="footer__info-p">426057, Россия, Удмуртская Республика, г. Ижевск, ул. Карла Маркса, 246 (ДК «Металлург»)</p>
+            <p class="footer__info-p"><a href="tel:+73412938861">+7&nbsp;(3412)&nbsp;93&#8209;88&#8209;61</a>, <a href="tel:+73412432929">43&#8209;29&#8209;29</a></p>
+            <a class="footer__info-a" href="https://htc-cs.ru">htc-cs.ru</a>
+        </address>
     </div>
-    <div class="footer__info">
-      <p class="footer__info-p">426057, Россия, Удмуртская Республика, г. Ижевск, ул. Карла Маркса, 246 (ДК «Металлург»)</p>
-      <p class="footer__info-p">+7 (3412) 93-88-61, 43-29-29</p>
-      <a class="footer__info-a" href="https://htc-cs.ru">htc-cs.ru</a>
-    </div>
-  </div>
 </footer>
 </body>
 </html>
