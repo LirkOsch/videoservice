@@ -1,0 +1,12 @@
+{
+  "name": "videoservice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass": "sass scss/style.scss css/style.css --no-source-map",
+    "sass:watch": "sass --watch scss/style.scss css/style.css"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
