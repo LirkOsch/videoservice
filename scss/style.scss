@@ -111,37 +111,6 @@ img{
         cursor: pointer;
     }
 
-    &__user{
-        display: flex;
-        align-items: center;
-        gap: 20px;
-    }
-
-    &__user-name{
-        border: none;
-        background: none;
-        font-family: $font-medium;
-        font-size: 16px;
-        color: $text;
-        cursor: pointer;
-
-        &:hover{
-            color: $red;
-        }
-    }
-
-    &__user-input{
-        width: 120px;
-        height: 26px;
-        border: none;
-        border-bottom: 1px $red solid;
-        background: none;
-        color: $text;
-        font-family: $font-medium;
-        font-size: 16px;
-        outline: none;
-    }
-
     &__auth-btn{
         display: inline-flex;
         align-items: center;
@@ -492,6 +461,60 @@ img{
     }
 }
 
+.profile__label{
+    color: $gray;
+    font-family: $font-regular;
+    font-size: 14px;
+    text-align: center;
+}
+
+.profile__name{
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px auto 0;
+    padding: 0 4px 6px;
+    border: none;
+    border-bottom: 2px dashed $red;
+    background: none;
+    color: $text;
+    font-family: $font-medium;
+    font-size: 24px;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+
+    &:hover{
+        color: $red;
+    }
+}
+
+.profile__name-input{
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 8px auto 0;
+    padding: 0 4px 6px;
+    border: none;
+    border-bottom: 2px $red solid;
+    background: none;
+    color: $text;
+    font-family: $font-medium;
+    font-size: 24px;
+    line-height: 1.2;
+    text-align: center;
+    outline: none;
+}
+
+.profile__hint{
+    margin-top: 16px;
+    color: $gray;
+    font-family: $font-regular;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+}
+
 .header__auth-btn2{
     display: block;
     width: 113px;
@@ -503,6 +526,9 @@ img{
     color: #ffffff;
     font-family: $font-medium;
     font-size: 16px;
+    line-height: 38px;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
 
     &:hover{
@@ -543,9 +569,12 @@ img{
     }
 
     .header__logo,
-    .header__search,
-    .header__user{
+    .header__search{
         justify-content: center;
+    }
+
+    .header__auth-btn{
+        align-self: center;
     }
 
     .header__search{

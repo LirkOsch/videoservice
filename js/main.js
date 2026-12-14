@@ -1,11 +1,9 @@
 (function () {
+    'use strict';
+
     var STORAGE_KEY = 'videoservice.username';
     var DEFAULT_NAME = 'Анна';
-    var nameButton = document.querySelector('.header__user-name');
-
-    if (!nameButton) {
-        return;
-    }
+    var INPUT_CLASS = 'profile__name-input';
 
     function getSavedName() {
         try {
@@ -19,42 +17,71 @@
         try {
             localStorage.setItem(STORAGE_KEY, value);
         } catch (error) {
-            // localStorage может быть недоступен в приватном режиме
+            // localStorage может быть недоступен, например в приватном режиме
         }
     }
 
-    var name = getSavedName();
-    nameButton.textContent = name;
+    // Имя пользователя: клик по имени заменяет его полем ввода с текущим значением
+    function initUsername(button) {
+        var name = getSavedName();
 
-    nameButton.addEventListener('click', function () {
-        var input = document.createElement('input');
+        button.textContent = name;
 
-        input.className = 'header__user-input';
-        input.type = 'text';
-        input.value = name;
-        input.maxLength = 20;
+        button.addEventListener('click', function () {
+            var input = document.createElement('input');
 
-        nameButton.hidden = true;
-        nameButton.parentNode.insertBefore(input, nameButton);
-        input.focus();
-        input.select();
+            input.className = INPUT_CLASS;
+            input.type = 'text';
+            input.value = name;
+            input.maxLength = 20;
+            input.setAttribute('aria-label', 'Имя пользователя');
 
-        function finish() {
-            name = input.value.trim() || name;
-            saveName(name);
-            nameButton.textContent = name;
-            nameButton.hidden = false;
-            input.remove();
-        }
+            button.hidden = true;
+            button.parentNode.insertBefore(input, button);
+            input.focus();
+            input.select();
 
-        input.addEventListener('blur', finish);
-        input.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter') {
-                input.blur();
-            } else if (event.key === 'Escape') {
-                input.value = name;
-                input.blur();
+            function finish() {
+                var value = input.value.trim();
+
+                if (value) {
+                    name = value;
+                    saveName(name);
+                }
+
+                button.textContent = name;
+                button.hidden = false;
+                input.remove();
             }
+
+            input.addEventListener('blur', finish);
+            input.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter') {
+                    input.blur();
+                } else if (event.key === 'Escape') {
+                    input.value = name;
+                    input.blur();
+                }
+            });
         });
-    });
+    }
+
+    // Форма входа: переходим на страницу профиля без параметров в адресе
+    function initLoginForm(form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            window.location.href = form.getAttribute('action') || 'profile.html';
+        });
+    }
+
+    var usernameButton = document.querySelector('[data-username]');
+    var loginForm = document.querySelector('.form');
+
+    if (usernameButton) {
+        initUsername(usernameButton);
+    }
+
+    if (loginForm) {
+        initLoginForm(loginForm);
+    }
 })();

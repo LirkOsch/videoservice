@@ -93,33 +93,6 @@ img {
   margin-left: 32px;
   cursor: pointer;
 }
-.header__user {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-.header__user-name {
-  border: none;
-  background: none;
-  font-family: Rubik-Medium;
-  font-size: 16px;
-  color: #333333;
-  cursor: pointer;
-}
-.header__user-name:hover {
-  color: #E5261E;
-}
-.header__user-input {
-  width: 120px;
-  height: 26px;
-  border: none;
-  border-bottom: 1px #E5261E solid;
-  background: none;
-  color: #333333;
-  font-family: Rubik-Medium;
-  font-size: 16px;
-  outline: none;
-}
 .header__auth-btn {
   display: inline-flex;
   align-items: center;
@@ -443,6 +416,59 @@ img {
   border-bottom-color: #E5261E;
 }
 
+.profile__label {
+  color: #828282;
+  font-family: Rubik-Regular;
+  font-size: 14px;
+  text-align: center;
+}
+
+.profile__name {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 0 4px 6px;
+  border: none;
+  border-bottom: 2px dashed #E5261E;
+  background: none;
+  color: #333333;
+  font-family: Rubik-Medium;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.profile__name:hover {
+  color: #E5261E;
+}
+
+.profile__name-input {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  margin: 8px auto 0;
+  padding: 0 4px 6px;
+  border: none;
+  border-bottom: 2px #E5261E solid;
+  background: none;
+  color: #333333;
+  font-family: Rubik-Medium;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: center;
+  outline: none;
+}
+
+.profile__hint {
+  margin-top: 16px;
+  color: #828282;
+  font-family: Rubik-Regular;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .header__auth-btn2 {
   display: block;
   width: 113px;
@@ -454,6 +480,9 @@ img {
   color: #ffffff;
   font-family: Rubik-Medium;
   font-size: 16px;
+  line-height: 38px;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 .header__auth-btn2:hover {
@@ -488,9 +517,11 @@ img {
     gap: 16px;
   }
   .header__logo,
-  .header__search,
-  .header__user {
+  .header__search {
     justify-content: center;
+  }
+  .header__auth-btn {
+    align-self: center;
   }
   .header__search {
     flex: 0 0 auto;
