@@ -130,6 +130,18 @@ img{
         }
     }
 
+    &__user-input{
+        width: 120px;
+        height: 26px;
+        border: none;
+        border-bottom: 1px $red solid;
+        background: none;
+        color: $text;
+        font-family: $font-medium;
+        font-size: 16px;
+        outline: none;
+    }
+
     &__auth-btn{
         display: inline-flex;
         align-items: center;

@@ -109,6 +109,17 @@ img {
 .header__user-name:hover {
   color: #E5261E;
 }
+.header__user-input {
+  width: 120px;
+  height: 26px;
+  border: none;
+  border-bottom: 1px #E5261E solid;
+  background: none;
+  color: #333333;
+  font-family: Rubik-Medium;
+  font-size: 16px;
+  outline: none;
+}
 .header__auth-btn {
   display: inline-flex;
   align-items: center;
